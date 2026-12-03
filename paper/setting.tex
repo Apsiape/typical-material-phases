@@ -1,0 +1,50 @@
+\section{Setting, imported facts and computability}\label{sec:setting}
+
+\paragraph{Configurations and interactions.} Fix $d\ge1$ and a finite alphabet $S$ with $|S|\ge2$, and let $\Omega=S^{\Z^d}$ with the product topology and the shifts $(\theta_x\omega)_y=\omega_{x+y}$. An \emph{interaction} $\Phi=(\Phi_A)$ assigns to every finite $A\subset\Z^d$ a function $\Phi_A$ of $\omega_A$, with $\Phi_{A+x}=\Phi_A\circ\theta_x$; it is \emph{absolutely summable} if $\|\Phi\|_1=\sum_{A\ni0}\|\Phi_A\|_\infty<\infty$, and we write $\cB_1$ for the Banach space of these. The \emph{energy observable} is $u_\Phi=\sum_{A\ni0}\Phi_A/|A|$, a continuous function with $\|u_\Phi\|_\infty\le\|\Phi\|_1$.
+
+A \emph{stencil} is a finite set $\Lambda\subset\Z^d$ with $0\in\Lambda$. A \emph{table} on $\Lambda$ is a function $\varphi:S^\Lambda\to\R$; the tables form the space $\cT_\Lambda=\R^{S^\Lambda}$, of dimension $|S|^{|\Lambda|}$, with Lebesgue measure and the norm $\|\varphi\|=\max_a|\varphi(a)|$. The table $\varphi$ defines the interaction with $\Phi_{x+\Lambda}=\varphi\circ\theta_x$ restricted to $x+\Lambda$, that is, the energy $\sum_x\varphi((\theta_x\omega)_\Lambda)$. Every finite-range interaction is a table on a large enough stencil, and \emph{every} entry of the table is a free parameter: the full table space contains every field, pair and many-body term that the stencil can hold.
+
+\paragraph{Invariant measures, entropy and pressure.} Let $\cM$ be the set of translation-invariant (TI) probability measures on $\Omega$, a compact convex metrizable space in the weak topology. For $\mu\in\cM$ let $h(\mu)\in[0,\log|S|]$ be its entropy per site and, for a stencil $\Lambda$, let $m_\mu\in\R^{S^\Lambda}$ be its $\Lambda$-marginal, $m_\mu(a)=\mu(\omega_\Lambda=a)$. The energy density of $\mu$ is $e_\Phi(\mu)=\mu(u_\Phi)$; for a table, $e_\varphi(\mu)=\langle\varphi,m_\mu\rangle=\sum_a\varphi(a)m_\mu(a)$. The pressure is
+\begin{equation}\label{eq:vp}
+ P(\Phi)=\max_{\mu\in\cM}\bigl[h(\mu)-e_\Phi(\mu)\bigr],
+\end{equation}
+and $\ES(\Phi)$ is the set of maximizers. At inverse temperature $\beta$ the model is $\beta\Phi$, with Boltzmann weights $e^{-\beta H}$, and we write $p_\Phi(\beta)=P(\beta\Phi)$.
+
+We use the following classical facts \cite[Chapters 14--15]{georgii}, \cite{israel79,ruelle}.
+\begin{enumerate}[label=(F\arabic*)]
+\item\label{F:vp} The maximum in \eqref{eq:vp} is attained, and $\ES(\Phi)$ is exactly the set of TI Gibbs measures of $\Phi$. It is a nonempty compact convex face of $\cM$; its extreme points are ergodic, and every element of $\ES(\Phi)$ has a unique decomposition into ergodic elements of $\ES(\Phi)$.
+\item\label{F:h} $h$ is affine and upper semicontinuous, and $h(\mu)=\inf_n|C_n|^{-1}H(\mu_{C_n})$ over the cubes $C_n$ of side $2^n$, where $H$ is Shannon entropy; moreover $h(\mu)\le|C|^{-1}H(\mu_C)$ for every cube $C$.
+\item\label{F:lim} $P(\Phi)=\lim_n|C_n|^{-1}\log Z_{C_n}(\Phi)$, with $Z_C$ the partition function of $C$ with free boundary. For a table $\varphi$ whose stencil has diameter $r$ in the maximum norm, cutting a cube of side $kn$ into $k^d$ cubes of side $n$ removes at most $2drk^dn^{d-1}$ terms, each bounded by $\|\varphi\|$, so $|P(\varphi)-n^{-d}\log Z_{C}(\varphi)|\le2dr\|\varphi\|/n$ for every cube $C$ of side $n$.
+\end{enumerate}
+From \eqref{eq:vp}, $|P(\Phi)-P(\Psi)|\le\|\Phi-\Psi\|_1$, and $P$ is convex. Two short consequences are used throughout.
+
+\begin{lemma}[Closed graph]\label{lem:closed}
+If $\Phi_n\to\Phi$ in $\cB_1$, $\mu_n\in\ES(\Phi_n)$ and $\mu_n\to\mu$, then $\mu\in\ES(\Phi)$.
+\end{lemma}
+
+\begin{proof}
+$|e_{\Phi_n}(\mu_n)-e_\Phi(\mu)|\le\|\Phi_n-\Phi\|_1+|\mu_n(u_\Phi)-\mu(u_\Phi)|\to0$, so by upper semicontinuity of $h$, $h(\mu)-e_\Phi(\mu)\ge\limsup_n[h(\mu_n)-e_{\Phi_n}(\mu_n)]=\lim_nP(\Phi_n)=P(\Phi)$.
+\end{proof}
+
+\begin{lemma}[Slopes of the pressure]\label{lem:slopes}
+\textup{(i)} For every $\Phi\in\cB_1$ and $\beta\in\R$, $(p_\Phi)'_+(\beta)=-\min\{e_\Phi(\mu):\mu\in\ES(\beta\Phi)\}$ and $(p_\Phi)'_-(\beta)=-\max\{e_\Phi(\mu):\mu\in\ES(\beta\Phi)\}$.
+\textup{(ii)} For a table $\varphi$ on $\Lambda$, let $K(\varphi)=\{m_\mu:\mu\in\ES(\varphi)\}$. The subdifferential of $P$ restricted to $\cT_\Lambda$ at $\varphi$ is $-K(\varphi)$.
+\end{lemma}
+
+\begin{proof}
+(ii) $K(\varphi)$ is convex and compact. For $\mu\in\ES(\varphi)$ and every $\psi$, $P(\psi)\ge h(\mu)-\langle\psi,m_\mu\rangle=P(\varphi)-\langle\psi-\varphi,m_\mu\rangle$, so $-K(\varphi)\subset\partial P(\varphi)$. Conversely fix a direction $w$ and $t\downarrow0$, and pick $\mu_t\in\ES(\varphi+tw)$. Then $P(\varphi)\ge h(\mu_t)-\langle\varphi,m_{\mu_t}\rangle=P(\varphi+tw)+t\langle w,m_{\mu_t}\rangle$, and along a subsequence $\mu_t\to\mu\in\ES(\varphi)$ by Lemma~\ref{lem:closed}; hence the directional derivative satisfies $P'(\varphi;w)\le-\langle w,m_\mu\rangle\le\max_{z\in-K(\varphi)}\langle w,z\rangle$. Since $P'(\varphi;w)=\max_{g\in\partial P(\varphi)}\langle w,g\rangle$, the two closed convex sets have the same support function, so they are equal. (i) is the same argument along the single direction $w=\pm\Phi$ in $\cB_1$.
+\end{proof}
+
+\begin{definition}\label{def:coex}
+Let $\Phi\in\cB_1$ and $\beta>0$. $\beta$ is a \emph{coexistence temperature} if $\ES(\beta\Phi)$ has two elements, that is, if $\beta\Phi$ has two distinct TI Gibbs measures. $\beta$ carries a \emph{latent heat} if two of them have different energy densities; by Lemma~\ref{lem:slopes}(i) this happens exactly when $p_\Phi$ has a kink at $\beta$, and the jump $\Delta_\Phi(\beta)=(p_\Phi)'_+(\beta)-(p_\Phi)'_-(\beta)$ is the latent heat. Coexistence of two TI Gibbs measures with equal energy density is \emph{invisible to heat}. For a table on $\Lambda$, coexistence of two TI Gibbs measures with the same $\Lambda$-marginal is \emph{hidden}.
+\end{definition}
+
+We also call $\beta$ itself a latent heat. Hidden coexistence is invisible to heat, since the energy density is a function of the $\Lambda$-marginal. Latent heats are countable, since a convex function has countably many kinks. Throughout, ``two'' measures means at least two.
+
+\paragraph{Computability.} We use the standard representations of computable analysis \cite{weihrauch,bhw}. A \emph{name} of a real number or of a table is a sequence of rationals (rational tables) at distance at most $2^{-n}$ at step $n$; a name of $\Phi\in\cB_1$ is a sequence of rational finite-range interactions $\Phi^{(n)}$ with $\|\Phi-\Phi^{(n)}\|_1\le2^{-n}$. A real $x$ is computable from an object if some algorithm turns every name of the object into a name of $x$; it is \emph{individually} computable from it if such an algorithm exists for that object, and \emph{uniformly} if one algorithm works for all objects of a class. We use these facts.
+\begin{enumerate}[label=(C\arabic*)]
+\item\label{C:P} $P$ is computable on $\cB_1$: by \ref{F:lim} and the Lipschitz bound, $P(\Phi)$ is computable uniformly from a name of $\Phi$; so $p_\Phi(\beta)$ is computable from names of $\Phi$ and $\beta$.
+\item\label{C:M} The space of probability measures on $\Omega$, with the distance $\sum_k2^{-k}|\mu(A_k)-\nu(A_k)|$ over an enumeration $(A_k)$ of cylinder events, is computably compact, and $\cM$ is an effectively closed subset \cite{hoyruprojas}. By \ref{F:h}, $h$ is upper semicomputable, so by \ref{C:P} the relation $\mu\in\ES(\Phi)$, which says $|C_n|^{-1}H(\mu_{C_n})-e_\Phi(\mu)\ge P(\Phi)$ for all $n$, is effectively closed in $(\Phi,\mu)$, that is, $\Pi^0_1$ relative to the names.
+\item\label{C:pi} The projection of a $\Pi^0_1$ set along a computably compact factor is $\Pi^0_1$; emptiness of a $\Pi^0_1$ subset of a computably compact space is semidecidable; and a $\Pi^0_1$ set with exactly one point in a computably compact space has a computable point, uniformly in a $\Pi^0_1$ index \cite{weihrauch,bhw}.
+\item\label{C:rand} A point of $\R^m$ is \emph{Kurtz random} if it lies in no $\Pi^0_1$ null set, and \emph{weakly 1-generic} if it lies in no $\Pi^0_1$ nowhere dense set \cite{dh,nies}. If $F_1,F_2,\ldots$ are uniformly $\Pi^0_1$ and nowhere dense, every rational ball contains computable points outside $\bigcup_kF_k$ (nested rational balls; the effective Baire category theorem \cite{brattka01}).
+\end{enumerate}

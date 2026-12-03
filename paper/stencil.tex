@@ -1,0 +1,82 @@
+\section{The shield on a fixed stencil}\label{sec:stencil}
+
+Fix a stencil $\Lambda$ and the alphabet $S$. For a table $\varphi\in\cT_\Lambda$ and $\beta\ge0$ let $K_\varphi(\beta)=K(\beta\varphi)$ be the set of $\Lambda$-marginals of the TI Gibbs measures of $\beta\varphi$, and let
+\[
+ \Gamma_\varphi=\{(\beta,z):\beta\ge0,\ z\in K_\varphi(\beta)\}
+\]
+be the completed graph of the stencil's observables against inverse temperature; at $\beta=0$ the only TI Gibbs measure is the uniform product measure $\rho_0$, with marginal $u_\Lambda$. Let $E_0(\varphi)=\min_{\mu\in\cM}e_\varphi(\mu)$ be the ground-state energy density; the minimizers are the TI ground states.
+
+\begin{definition}\label{def:good}
+A table $\varphi\in\cT_\Lambda$ is \emph{good} if (G1) for every $\beta>0$, any two TI Gibbs measures of $\beta\varphi$ with the same energy density have the same $\Lambda$-marginal, and (G2) all TI ground states of $\varphi$ have the same $\Lambda$-marginal. $\cG_\Lambda$ is the set of good tables.
+\end{definition}
+
+\begin{mainthm}[The stencil shield]\label{thm:B}
+For every stencil $\Lambda$ and alphabet $S$, the complement of $\cG_\Lambda$ in $\cT_\Lambda$ is Lebesgue-null and is contained in a countable union of closed nowhere dense sets that are uniformly $\Pi^0_1$. Every Kurtz random and every weakly 1-generic table is good, and the computable good tables are dense. For every good table $\varphi$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item at every $\beta>0$, $K_\varphi(\beta)$ is a point or a segment on which the energy is injective, and it is a segment exactly when $\beta$ is a latent heat; so two TI Gibbs measures that differ on some observable of the stencil have different energy densities;
+\item for every $\delta>0$, only finitely many $\beta>0$ have $\diam K_\varphi(\beta)\ge\delta$;
+\item one algorithm, given a name of any good $\varphi$ and a name of a real $t\ge t_0(\varphi)=-e_\varphi(\rho_0)$, computes a point $(\beta(t),z(t))\in\Gamma_\varphi$; the map $t\mapsto(\beta(t),z(t))$ is continuous and maps $[t_0,\infty)$ onto $\Gamma_\varphi$; given in addition a rational $\delta>0$, the algorithm outputs a finite list of reals that contains every $\beta>0$ with $\diam K_\varphi(\beta)\ge\delta$.
+\end{enumerate}
+For every table, good or not, and indeed for every $\Phi\in\cB_1$, each latent heat of $p_\Phi$ is computable from $\Phi$; so a coexistence temperature that is not computable from $\Phi$ is invisible to heat.
+\end{mainthm}
+
+Diameters are taken in the maximum norm on $\R^{S^\Lambda}$. The computability content splits as follows. Uniform on the good tables, by one algorithm: the parametrized graph and, for each $\delta$, the finite candidate list. Individually: each latent heat, computable from every name of the table by an algorithm that depends on the latent heat. With one jump: the exact list of latent heats, since they are the values $\beta(q)>0$ over rational pairs $q<r$ with $\beta(q)=\beta(r)$ (proof below), and equality of two computable reals is decided by the jump. The candidate list may contain temperatures that are not transitions; no algorithm decides from a real temperature whether it is one (Remark~\ref{rem:boolean}). Latent-heat magnitudes are only upper semicomputable, and nothing more is claimed for them.
+
+\subsection{Proof of Theorem~\ref{thm:B}}
+
+\emph{The exceptional set.} For a pattern $a\in S^\Lambda$ let $\one_a\in\cT_\Lambda$ be its indicator, so that $e_{\one_a}(\mu)=m_\mu(a)$. For $a$, a rational $\delta\in(0,1]$, a rational interval $I\subset[0,1]$ of length $\delta/2$, rationals $0<\beta_-<\beta_+$ and an integer $R$, let $F$ be the set of $\varphi$ with $\|\varphi\|\le R$ for which some $\beta\in[\beta_-,\beta_+]$ and $\mu_1,\mu_2\in\ES(\beta\varphi)$ have $e_\varphi(\mu_1)=e_\varphi(\mu_2)$, $m_{\mu_2}(a)-m_{\mu_1}(a)\ge\delta$ and $m_{\mu_1}(a)\in I$. Every table that violates (G1) lies in one of these countably many sets. Each is closed by Lemma~\ref{lem:closed} and compactness, and $\Pi^0_1$ uniformly by \ref{C:M} and \ref{C:pi}. For fixed $\varphi$, the set of $\lambda$ with $\varphi+\lambda\one_a\in F$ is contained in $E(\varphi,\one_a)$, which is null by Theorem~\ref{thm:A}; by Fubini $F$ is null, and a closed null set is nowhere dense.
+
+For (G2), $E_0(\psi)=\min\{\langle\psi,z\rangle:z\in D_\Lambda\}$, with $D_\Lambda$ the compact convex set of $\Lambda$-marginals of TI measures, is concave and Lipschitz, and its superdifferential at $\varphi$ is the set of marginals of TI ground states. By Rademacher's theorem it is a singleton for almost every $\varphi$. For each pattern $a$, rational $\delta>0$ and integer $R$, the set of $\varphi$ with $\|\varphi\|\le R$ having two TI ground states whose marginals differ by at least $\delta$ at $a$ is closed and null, hence nowhere dense; it is $\Pi^0_1$ because $E_0$ is computable, $|E_0(\varphi)+P(\beta\varphi)/\beta|\le\log|S|/\beta$ by \eqref{eq:vp}. The statements about Kurtz random, weakly 1-generic and computable tables follow by \ref{C:rand}.
+
+\emph{(i).} By (G1) the affine map $z\mapsto\langle\varphi,z\rangle$ is injective on the compact convex set $K_\varphi(\beta)$, which is therefore affinely isomorphic to a compact interval of $\R$: a point or a segment whose ends have different energies. By Lemma~\ref{lem:slopes}(i) the energies form the interval $[-(p_\varphi)'_+(\beta),-(p_\varphi)'_-(\beta)]$.
+
+\emph{Two bounds valid for every table.} Let $C$ be a cube containing $\Lambda$ and $\mu\in\ES(\beta\varphi)$, $\beta\ge0$. Testing \eqref{eq:vp} with the uniform product measure gives $h(\mu)\ge\log|S|-2\beta\|\varphi\|$. By \ref{F:h}, $H(m_\mu)\ge H(\mu_C)-(|C|-|\Lambda|)\log|S|\ge|\Lambda|\log|S|-2|C|\beta\|\varphi\|$, so the relative entropy of $m_\mu$ with respect to $u_\Lambda$ is at most $2|C|\beta\|\varphi\|$ and, by Pinsker's inequality,
+\begin{equation}\label{eq:warm}
+ \|m_\mu-u_\Lambda\|_\infty\le2\sqrt{|C|\beta\|\varphi\|}.
+\end{equation}
+Testing \eqref{eq:vp} with a ground state and using $0\le h\le\log|S|$ gives
+\begin{equation}\label{eq:cold}
+ e_\varphi(\mu)-E_0(\varphi)\le\log|S|/\beta\qquad(\beta>0).
+\end{equation}
+
+\emph{(ii).} By \eqref{eq:warm} there is $\beta_1>0$ with $\diam K_\varphi(\beta)<\delta$ for $\beta\le\beta_1$. By (G2) and compactness there is $\eps>0$ such that any two TI measures with energy density at most $E_0(\varphi)+\eps$ have marginals closer than $\delta$; by \eqref{eq:cold} this gives $\diam K_\varphi(\beta)<\delta$ for $\beta\ge\beta_2=\log|S|/\eps$. The set of triples $(\beta,z,z')$ with $\beta\in[\beta_1,\beta_2]$, $z,z'\in K_\varphi(\beta)$ and $\|z-z'\|_\infty\ge\delta$ is compact by Lemma~\ref{lem:closed}, and on it $|\langle\varphi,z-z'\rangle|>0$ by (i); so it has a minimum $\eta>0$ if it is nonempty. Every $\beta$ with $\diam K_\varphi(\beta)\ge\delta$ then has latent heat $\Delta_\varphi(\beta)\ge\eta$, and the latent heats in $[\beta_1,\beta_2]$ sum to at most $(p_\varphi)'_+(\beta_2)-(p_\varphi)'_-(\beta_1)\le2\|\varphi\|$.
+
+\emph{(iii).} Let
+\[
+ \beta(t)=\operatorname*{arg\,min}_{b\in\R}\Bigl[p_\varphi(b)+\tfrac12(b-t)^2\Bigr].
+\]
+The objective is $1$-strongly convex, so the minimizer is unique, and an objective value within $\eps$ of the minimum locates it within $\sqrt{2\eps}$; since $|p_\varphi'|\le\|\varphi\|$, it lies within $\|\varphi\|$ of $t$. By \ref{C:P}, $\beta(t)$ is computable uniformly from names of $\varphi$ and $t$. The optimality condition is $t-\beta(t)\in\partial p_\varphi(\beta(t))$, and conversely $y\in\partial p_\varphi(b)$ implies $\beta(b+y)=b$; by monotonicity of $\partial p_\varphi$, $0\le\beta(t')-\beta(t)\le t'-t$ for $t\le t'$. Since $\partial p_\varphi(0)=\{t_0\}$, $\beta(t)\ge0$ exactly for $t\ge t_0$. By Lemma~\ref{lem:slopes}(i), some $z\in K_\varphi(\beta(t))$ has energy $\langle\varphi,z\rangle=\beta(t)-t$, and by (i) only one. The set of such $z$ is the projection along $\cM$ of a $\Pi^0_1$ relation (by \ref{C:M}), so by \ref{C:pi} its single point $z(t)$ is computable uniformly. Every $(b,z)\in\Gamma_\varphi$ is reached, at $t=b-\langle\varphi,z\rangle$. Continuity follows from computability, or directly from the Lipschitz bound on $\beta$ and the closed graph.
+
+For the list, compute $\beta_1$ from \eqref{eq:warm}; search for a rational $\eps>0$ for which the $\Pi^0_1$ set of pairs of TI measures with energy densities at most $E_0(\varphi)+\eps$ and marginals at distance at least $\delta$ is empty, which (G2) guarantees and \ref{C:pi} certifies; then search for a rational $\eta>0$ certifying, in the same way, that no $\beta\in[\beta_1,\beta_2]$ has $z,z'\in K_\varphi(\beta)$ with $\|z-z'\|_\infty\ge\delta$ and $|\langle\varphi,z-z'\rangle|\le\eta$. At a latent heat $b$ the function $\beta(\cdot)$ is constant, equal to $b$, on the interval $b+\partial p_\varphi(b)$ of length $\Delta_\varphi(b)$. So if $\Delta_\varphi(b)>\eta$, any grid of mesh less than $\eta$ covering $[\beta_1-\|\varphi\|,\beta_2+\|\varphi\|]$ has a point $q$ with $\beta(q)=b$. Output $\beta(q)$ for the points $q$ of such a rational grid.
+
+\emph{Every latent heat is computable.} The resolvent $\beta(t)$ is defined and computable in the same way for every $\Phi\in\cB_1$, with $p_\Phi$ in place of $p_\varphi$. A latent heat $b$ of $p_\Phi$ equals $\beta(q)$ for every rational $q$ in the interior of the interval $b+\partial p_\Phi(b)$, so it is computable from $\Phi$. Conversely, if $\beta(q)=\beta(r)=b$ with $q<r$, then $[q,r]\subset b+\partial p_\Phi(b)$ and $b$ is a latent heat. Given the location $b$, the latent heat $\Delta_\Phi(b)$ is the maximum minus the minimum of the energy density over the $\Pi^0_1$ set $\ES(b\Phi)$, hence upper semicomputable. \qed
+
+\begin{remark}[What cannot be computed]\label{rem:boolean}
+No algorithm, even with an oracle, decides from a name of a real $\beta>0$ whether $\beta$ is a coexistence temperature, unless the answer is the same for all $\beta>0$: a computable map from names of reals to $\{0,1\}$ is continuous, and $(0,\infty)$ is connected. So ``the table computes its phase diagram'' can only mean the outputs of Theorem~\ref{thm:B}(iii): the graph, each transition point, and finite candidate lists. At rational inputs the latent-heat question is trivial for almost every table: for fixed $\beta>0$, $P$ is differentiable at $\beta\varphi$ for almost every $\varphi$ (Rademacher), and then $\beta$ is not a latent heat; so for almost every and for comeagre many good tables no rational $\beta$ is a latent heat, and at every rational $\beta$ all TI Gibbs measures have the same $\Lambda$-marginal; whether these TI Gibbs measures coincide is Question~\ref{q:main}(a).
+\end{remark}
+
+\begin{remark}[Computable from the table, yet random]\label{rem:random}
+For almost every table, every latent heat is a Martin-L\"of random real. Indeed, write $\varphi=rw$ with $r>0$ and $w$ on the unit sphere of $\cT_\Lambda$. Then $p_\varphi(\beta)=p_w(r\beta)$, so the latent heats of $\varphi$ are the numbers $c/r$ with $c$ a latent heat of $w$, and each $c$ is computable from $w$ by Theorem~\ref{thm:B}. If $r$ is Martin-L\"of random relative to $w$, so is $c/r$, because $r\mapsto c/r$ is computable from $w$ and bi-Lipschitz on compact subintervals of $(0,\infty)$, and such maps carry Martin-L\"of tests to Martin-L\"of tests. For every $w$, almost every $r$ is random relative to $w$, and polar coordinates give the claim. So the transition temperatures of a typical material are algorithmically random numbers, each computed by an algorithm from the material's energies.
+\end{remark}
+
+\subsection{Where the undecidable alternative of our earlier paper sits}
+
+Our earlier paper \cite{dmnoise} constructs, on a stencil $\Lambda$ made of a site and its parent row in the square lattice, tables whose phase at a rational inverse temperature promised to lie in a window is Turing equivalent to the halting problem, under construction hypotheses stated there. The tables are those with \emph{equal spectra}: the rows $\varphi(\cdot,\xi)$, over all parent words $\xi$, are permutations of one multiset $(h_c)$. For such a table, summing the free-boundary partition function of a box row by row from the top gives the factor $\sum_ce^{-\beta h_c}$ for each site whose term lies in the box, so
+\[
+ P(\beta\varphi)=\log\textstyle\sum_ce^{-\beta h_c}
+\]
+is analytic in $\beta$: there is no latent heat at any temperature, and all TI Gibbs measures have the same energy density. On the window of a program that never halts, \cite[Theorem~A]{dmnoise} gives two TI Gibbs measures in which an on-site spin has means at least $\frac12$ and at most $-\frac12$. That is coexistence visible on the stencil and invisible to heat, so these tables are not good: they lie in the null, meagre exceptional set of Theorem~\ref{thm:B}. This is consistent with \cite[Theorem~A(iii)]{dmnoise}, which places the alternative on a relatively open subset of the equal-spectrum tables, a closed null subset of $\cT_\Lambda$. Theorem~\ref{thm:B} says more: for almost every table on that stencil, at every temperature that is not a latent heat, all TI Gibbs measures give the on-site spin the same mean.
+
+\subsection{All Gibbs measures of attractive tables}
+
+For binary spins, monotonicity turns the stencil shield into a statement about all Gibbs measures. Let $S=\{0,1\}$ and $|\Lambda|\ge2$. A table is \emph{strictly submodular} if all its mixed differences $\varphi(\ldots1_i1_j\ldots)+\varphi(\ldots0_i0_j\ldots)-\varphi(\ldots1_i0_j\ldots)-\varphi(\ldots0_i1_j\ldots)$, over sites $i\ne j$ of $\Lambda$ and values of the other sites, are negative. These tables form a nonempty open cone $U_\Lambda\subset\cT_\Lambda$; it contains $-\sum_{i<j}\omega_i\omega_j$ plus any field term, that is, every ferromagnet of this form in any field. We import the classical consequences of the FKG lattice condition \cite{holley,preston,ghm}: for $\varphi\in U_\Lambda$ and $\beta>0$ the specification of $\beta\varphi$ is monotone, the limits $\mu^+,\mu^-$ under all-$1$ and all-$0$ boundary conditions are TI Gibbs measures, and every Gibbs measure $\mu$ satisfies $\mu^-\preceq\mu\preceq\mu^+$ in the stochastic order. If $\mu^+(\omega_0=1)=\mu^-(\omega_0=1)$, an ordered coupling of $\mu^-\preceq\mu^+$ agrees at every site almost surely, by translation invariance, so $\mu^+=\mu^-$ and the Gibbs measure is unique.
+
+\begin{mainthm}[Attractive binary tables: all Gibbs measures]\label{thm:C}
+For Lebesgue-almost every table and for a comeagre set of tables in $U_\Lambda$, including every Kurtz random and every weakly 1-generic one and a dense set of computable ones, the following holds at every $\beta>0$: $\beta\varphi$ has exactly one Gibbs measure, among all Gibbs measures, unless $\beta$ is a latent heat. The temperatures with more than one Gibbs measure are countable, each is computable from $\varphi$, none is rational, and $\varphi$ computes the list and the graph of Theorem~\ref{thm:B}\textup{(iii)}. Off these temperatures the unique Gibbs measure is computable from names of $\varphi$ and $\beta$, by one algorithm.
+\end{mainthm}
+
+\begin{proof}
+Take $\varphi\in U_\Lambda$ good and with no rational latent heat (Remark~\ref{rem:boolean}; the sets excluded there, $\{\varphi:\diam K_\varphi(\beta)\ge1/k,\ \|\varphi\|\le R\}$ for rational $\beta$, are closed, null and $\Pi^0_1$). If $\beta$ is not a latent heat, $\mu^+$ and $\mu^-$ are TI Gibbs measures with equal energy density, so by (G1) they have the same $\Lambda$-marginal, in particular the same one-site marginal, and the Gibbs measure is unique. At a latent heat there are two TI Gibbs measures. The remaining claims are Theorem~\ref{thm:B} and \ref{C:pi} applied to the $\Pi^0_1$ singleton $\ES(\beta\varphi)$.
+\end{proof}
+
+The proof uses only the three FKG facts above, which hold as well for a totally ordered alphabet and strictly submodular tables, those whose mixed differences over adjacent values of two sites are all negative, on the distributive lattice $S^V$ \cite{holley,preston}. In the attractive class, then, coexistence without latent heat, such as that of the plus and minus states of a ferromagnet at zero field below its critical temperature, occurs only on a null, meagre set of tables.

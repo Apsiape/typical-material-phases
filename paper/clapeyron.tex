@@ -1,0 +1,80 @@
+\section{Coexistence that heat cannot see}\label{sec:clapeyron}
+
+Fix $\Phi_0,W\in\cB_1$ and write $\Phi_\lambda=\Phi_0+\lambda W$. At temperature $T>0$ and coupling $\lambda$ the model is $\Phi_\lambda/T$; write $w(\mu)=e_W(\mu)$ for the density of $W$. The free energy $-T\,P(\Phi_\lambda/T)=\min_\mu[e_{\Phi_\lambda}(\mu)-Th(\mu)]$ is jointly concave in $(T,\lambda)$, and every $\mu\in\ES(\Phi_\lambda/T)$ gives it the supporting slopes $(-h(\mu),w(\mu))$. Two TI Gibbs measures at the same point have the same value of $e_{\Phi_\lambda}-Th$, so
+\begin{equation}\label{eq:eqent}
+ \text{at a point }(T,\lambda),\ \text{equal energy density}\iff\text{equal entropy}.
+\end{equation}
+
+\begin{lemma}[Thermodynamic monotonicity]\label{lem:mono}
+If $\mu\in\ES(\Phi_\lambda/T)$ and $\mu'\in\ES(\Phi_{\lambda'}/T')$, then
+\[
+ (T'-T)\bigl(h(\mu')-h(\mu)\bigr)\ \ge\ (\lambda'-\lambda)\bigl(w(\mu')-w(\mu)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+The variational inequality at $(T,\lambda)$ tested with $\mu'$, multiplied by $T$, reads $Th(\mu')-e_{\Phi_0}(\mu')-\lambda w(\mu')\le Th(\mu)-e_{\Phi_0}(\mu)-\lambda w(\mu)$, and at $(T',\lambda')$ tested with $\mu$ it reads $T'h(\mu)-e_{\Phi_0}(\mu)-\lambda'w(\mu)\le T'h(\mu')-e_{\Phi_0}(\mu')-\lambda'w(\mu')$. Adding them, the terms $e_{\Phi_0}$ cancel and the claim remains.
+\end{proof}
+
+In a smooth phase diagram, equality in Lemma~\ref{lem:mono} along a coexistence curve is the Clausius--Clapeyron equation $\mathrm d\lambda/\mathrm dT=\Delta h/\Delta w$. Coexistence without latent heat has $\Delta h=0$ by \eqref{eq:eqent}, so it sits where the coexistence curve has a horizontal tangent: a turning point of the curve, as at the Pomeranchuk point of a melting curve, or a curve that is flat, as at the zero-field line of a symmetric magnet (Figure~\ref{fig:clapeyron}). The next lemma is the corresponding Sard theorem, with no smoothness assumed.
+
+\begin{lemma}[Clapeyron--Sard]\label{lem:sard}
+Fix $\delta>0$, a closed interval $I$ of length $\delta/2$, $0<T_-<T_+$ and $R>0$, and let $\mathcal S$ be the set of $(T,\lambda)\in[T_-,T_+]\times[-R,R]$ at which some $\mu_1,\mu_2\in\ES(\Phi_\lambda/T)$ have $e_{\Phi_\lambda}(\mu_1)=e_{\Phi_\lambda}(\mu_2)$, $w(\mu_2)-w(\mu_1)\ge\delta$ and $w(\mu_1)\in I$. Then $\mathcal S$ is compact, and for every $n\ge1$ its projection to the $\lambda$-axis is covered by $n$ intervals $I_1,\ldots,I_n$ with $\sum_k|I_k|\le2(T_+-T_-)\log|S|/(\delta n)$ and $\sum_k|I_k|^s\le(2(T_+-T_-)\log|S|/\delta)^s\,n^{1-2s}$ for $\tfrac12<s\le1$. In particular the projection is Lebesgue-null and has Hausdorff dimension at most $\frac12$.
+\end{lemma}
+
+\begin{proof}
+Compactness follows from Lemma~\ref{lem:closed}, compactness of $\cM\times\cM$ and continuity of $(\mu,\Psi)\mapsto e_\Psi(\mu)$. For each $q=(T,\lambda)\in\mathcal S$ fix witnesses $\mu_1^q,\mu_2^q$ and let $a(q)=h(\mu_1^q)=h(\mu_2^q)$, equal by \eqref{eq:eqent}. Let $q,q'\in\mathcal S$ with $\lambda'>\lambda$. Lemma~\ref{lem:mono} with $\mu=\mu_1^q$, $\mu'=\mu_2^{q'}$ gives $(T'-T)(a(q')-a(q))\ge(\lambda'-\lambda)(w(\mu_2^{q'})-w(\mu_1^q))$, and
+$w(\mu_2^{q'})-w(\mu_1^q)=[w(\mu_2^{q'})-w(\mu_1^{q'})]+[w(\mu_1^{q'})-w(\mu_1^q)]\ge\delta-\delta/2$, since both $w(\mu_1^{q})$ and $w(\mu_1^{q'})$ lie in $I$. Exchanging the roles of $q$ and $q'$ when $\lambda'<\lambda$, and using Lemma~\ref{lem:mono} itself when $\lambda'=\lambda$, we get for all $q,q'\in\mathcal S$
+\begin{equation}\label{eq:key}
+ (T'-T)\bigl(a(q')-a(q)\bigr)\ \ge\ \tfrac\delta2\,|\lambda'-\lambda| .
+\end{equation}
+So $T=T'$ forces $\lambda=\lambda'$: $\mathcal S$ is the graph of a function $\lambda=g(T)$ over its projection $\mathcal S_T$, and $a$ is a nondecreasing function on $\mathcal S_T$ with values in $[0,\log|S|]$. Cut $[T_-,T_+]$ into $n$ consecutive intervals $J_k$ of length $\ell=(T_+-T_-)/n$, and let $w_k$ be the oscillation of $a$ on $\mathcal S_T\cap J_k$; as $a$ is monotone, $\sum_kw_k\le\log|S|$. By \eqref{eq:key}, $g(\mathcal S_T\cap J_k)$ lies in an interval $I_k$ of length $2\ell w_k/\delta$. This gives the first bound, and the second follows from $\sum_kw_k^s\le n^{1-s}(\sum_kw_k)^s$. As $n\to\infty$ both bounds tend to $0$ and $\max_k|I_k|\to0$.
+\end{proof}
+
+\begin{mainthm}[Coexistence invisible to heat is exceptional in every coupling]\label{thm:A}
+For all $\Phi_0,W\in\cB_1$, the set $E(\Phi_0,W)$ of $\lambda\in\R$ such that, at some $\beta>0$, two TI Gibbs measures of $\beta(\Phi_0+\lambda W)$ have equal energy density and different densities of $W$, is a countable union of compact Lebesgue-null sets, and its Hausdorff dimension is at most $\frac12$. If $\Phi_0$ and $W$ are computable, these compact sets are uniformly $\Pi^0_1$; then every Kurtz random and every weakly 1-generic $\lambda$ lies outside $E(\Phi_0,W)$, and the computable points outside it are dense.
+\end{mainthm}
+
+\begin{proof}
+Ordering the two measures so that $w(\mu_1)<w(\mu_2)$, every $\lambda\in E(\Phi_0,W)$ lies in the $\lambda$-projection of a set $\mathcal S$ of Lemma~\ref{lem:sard} with rational $\delta$, rational $T_-<1/\beta<T_+$, integer $R$ and $I$ from a finite cover of $[-\|W\|_1,\|W\|_1]$ by rational intervals of length $\delta/2$; conversely each such projection lies in $E(\Phi_0,W)$. These are countably many compact null sets of dimension at most $\frac12$, and Hausdorff dimension is countably stable. For computable data, $\mathcal S$ is $\Pi^0_1$ by \ref{C:M}, and so is its projection along the computably compact factors $[T_-,T_+]\times\cM\times\cM$ by \ref{C:pi}, uniformly in the parameters. A compact null set is nowhere dense, so \ref{C:rand} gives the last assertions.
+\end{proof}
+
+\begin{remark}\label{rem:A-sharp}
+The set $E(\Phi_0,W)$ can be nonempty: for the nearest-neighbour Ising model on $\Z^2$ with $\Phi_0$ the coupling plus a field $h_0$ and $W$ the field, it contains $-h_0$, where below the critical temperature the plus and minus states have equal energy and opposite magnetizations. The proof uses only the variational principle and the bounds $0\le h\le\log|S|$, so it applies verbatim wherever these hold. Theorem~\ref{thm:A} relativizes: for data computable from an oracle $X$, the same holds with $X$-computable, $X$-Kurtz random and weakly $X$-generic points.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\begin{scope}
+ \draw[->] (0,0) -- (6.2,0) node[right] {\small $T$};
+ \draw[->] (0,0) -- (0,3.6) node[above] {\small $\lambda$};
+ \draw[very thick,blue!60!black] (0.3,0.6) .. controls (1.8,3.2) and (3.6,3.2) .. (5.2,1.4);
+ \fill[blue!60!black] (5.2,1.4) circle (1.6pt);
+ \draw[dashed] (0,2.665) -- (6,2.665);
+ \node[left] at (0,2.665) {\small $\lambda_*$};
+ \fill[red!70!black] (3.01,2.665) circle (2pt);
+ \draw (0,1.9) -- (6,1.9);
+ \fill (1.28,1.9) circle (1.5pt);
+ \fill (4.70,1.9) circle (1.5pt);
+ \node[left] at (0,1.9) {\small $\lambda$};
+ \node[above,red!70!black] at (3.01,2.72) {\scriptsize $\Delta h=0$};
+ \node at (3,-0.7) {\small (a) coexistence curve in the $(T,\lambda)$ plane};
+\end{scope}
+\begin{scope}[xshift=8cm]
+ \draw[->] (0,0) -- (6.2,0) node[right] {\small $\beta$};
+ \draw[->] (0,0) -- (0,3.6) node[above] {\small $z$};
+ \draw[very thick,blue!60!black] (0.1,0.5) .. controls (1,0.6) and (1.6,0.9) .. (2,1.1);
+ \draw[very thick,blue!60!black,dashed] (2,1.1) -- (2,2.2);
+ \draw[very thick,blue!60!black] (2,2.2) .. controls (2.6,2.5) and (3.4,2.55) .. (4,2.6);
+ \draw[very thick,blue!60!black,dashed] (4,2.6) -- (4,3.0);
+ \draw[very thick,blue!60!black] (4,3.0) .. controls (4.8,3.15) and (5.4,3.2) .. (6,3.22);
+ \node[below] at (2,0) {\small $\beta_1$};
+ \node[below] at (4,0) {\small $\beta_2$};
+ \draw[dotted] (2,0) -- (2,1.1);
+ \draw[dotted] (4,0) -- (4,2.6);
+ \node at (3,-0.7) {\small (b) a stencil observable along cooling};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) A coexistence curve with a turning point, schematic. A horizontal line of fixed coupling $\lambda$ below the maximum crosses the curve twice, each time with a latent heat; the line through the maximum, $\lambda_*$, touches it at a point where the two phases have equal entropy and equal energy, so heat cannot see the transition. Theorem~\ref{thm:A} says that such couplings form a null set of dimension at most $\frac12$. (b) For almost every table (Theorem~\ref{thm:B}) the expectations $z$ of the stencil's observables in the TI Gibbs measures form a curve that is continuous in $\beta$ except at latent heats, where it fills a segment (dashed); the table computes the whole curve, segments included, and a finite list containing every jump larger than any given size.}\label{fig:clapeyron}
+\end{figure}

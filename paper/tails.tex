@@ -1,0 +1,32 @@
+\section{Generic tails and imposed symmetries}\label{sec:tails}
+
+Theorem~\ref{thm:B} controls the stencil marginals of the TI Gibbs measures, not the measures themselves. Once the interaction may have a small tail of unbounded range, the same argument controls the measures, and it identifies what is left in a class with an imposed symmetry.
+
+Let $\cB$ be a separable Banach space of interactions with $\|\Phi\|_1\le c\|\Phi\|_{\cB}$, containing every finite-range interaction; for instance $\cB_1$, or the completion of the finite-range interactions in $\|\Phi\|_a=\sum_{A\ni0}e^{a\diam A}\|\Phi_A\|_\infty$, $a>0$, a space of short-range interactions. Let $K$ be a finite group of symmetries, each a permutation of the alphabet combined with a linear automorphism of $\Z^d$, acting on configurations and, by transport of the energy, on interactions; we write $k_*\mu$ for the image of a measure, so that $k_*\ES(\Phi)=\ES(k\Phi)$, $e_{k\Phi}(k_*\mu)=e_\Phi(\mu)$ and $k_*$ preserves ergodicity. Assume $K$ acts on $\cB$ by isometries (true for $\cB_1$, and for weights invariant under the lattice maps in $K$), and let $\cB^K$ be the closed subspace of $K$-invariant interactions. $K$ may be trivial.
+
+\begin{theorem}[Generic phase rule along the temperature axis]\label{thm:tails}
+Outside a countable union of closed, nowhere dense, Haar-null subsets of $\cB^K$, every $\Phi\in\cB^K$ has the following property at every $\beta>0$: the ergodic TI Gibbs measures of $\beta\Phi$ form one $K$-orbit, or two $K$-orbits with different energy densities, and the second case occurs exactly when $\beta$ is a latent heat. For $K$ trivial: $\beta\Phi$ has one or two ergodic TI Gibbs measures, two exactly at the latent heats, which are countable and each computable from $\Phi$.
+\end{theorem}
+
+\begin{proof}
+Let $\bar\mu=|K|^{-1}\sum_kk_*\mu$ and, for $W\in\cB$, $\bar W=|K|^{-1}\sum_kkW\in\cB^K$; then $e_{\bar W}(\mu)=e_W(\bar\mu)$. The finite-range interactions $W_j$ whose densities are the cylinder probabilities separate $\cM$, so the densities of the $\bar W_j$ separate the $K$-averages. Let $F$ be the set of $\Phi\in\cB^K$ with $\|\Phi\|_{\cB}\le R$ for which some $\beta\in[\beta_-,\beta_+]$ and $\mu_1,\mu_2\in\ES(\beta\Phi)$ have equal energy density, $e_{\bar W_j}(\mu_2)-e_{\bar W_j}(\mu_1)\ge\delta$ and $e_{\bar W_j}(\mu_1)\in I$, with parameters as in the proof of Theorem~\ref{thm:B}. These countably many sets cover the interactions having, at some $\beta$, two TI Gibbs measures with equal energy density and different $K$-averages. Each $F$ is closed, by Lemma~\ref{lem:closed} and $\|\cdot\|_1\le c\|\cdot\|_{\cB}$. For every $\Psi\in\cB^K$ the set of $\lambda$ with $\Psi+\lambda\bar W_j\in F$ lies in $E(\Psi,\bar W_j)$, which is null by Theorem~\ref{thm:A}. So $F$ contains no ball of $\cB^K$, and it is Haar-null in $\cB^K$, with the uniform distribution of $\lambda\bar W_j$, $\lambda\in[0,1]$, as probe \cite{christensen,hsy}; a countable union of Haar-null sets is Haar-null \cite{christensen}.
+
+Let $\Phi$ be outside all these sets and $\beta>0$. Let $\ES^K$ be the set of $K$-invariant elements of $\ES(\beta\Phi)$, a nonempty compact convex set, since $k_*\ES(\beta\Phi)=\ES(\beta\Phi)$. Two elements of $\ES^K$ with equal energy have equal $K$-averages, so they are equal: $\ES^K$ is a point or a segment. If $\mu,\nu$ are ergodic TI Gibbs measures with equal energy, then $\bar\mu=\bar\nu$; both sides are decompositions into the ergodic measures $k_*\mu$, respectively $k_*\nu$, and by uniqueness of the ergodic decomposition $\nu=k_*\mu$ for some $k$. Conversely a $K$-orbit has one energy density, since $\Phi$ is $K$-invariant. If there were three orbits with energies $e_1<e_2<e_3$ and representatives $\mu_1,\mu_2,\mu_3$, the element of $\ES^K$ of energy $e_2$ would be both $\bar\mu_2$ and a mixture of $\bar\mu_1$ and $\bar\mu_3$, against uniqueness of the ergodic decomposition. Two orbits have different energies, so $\beta$ is a latent heat; conversely at a latent heat two ergodic TI Gibbs measures have different energies. The last sentence is Theorem~\ref{thm:B}.
+\end{proof}
+
+So, in a symmetric class, coexistence of TI phases off latent heats is, generically, exactly spontaneous breaking of the symmetry the class imposes; without an imposed symmetry it is absent. This is Landau's principle, that an ordered phase on a whole interval of temperatures needs a broken symmetry, as a genericity theorem; it is proved here for TI phases.
+
+In spaces of long-range interactions more is true. Israel proved that phase coexistence is exceptional there: interactions with more than one TI equilibrium state form a very thin set, missed by generic finite-dimensional subspaces \cite{israel86}. In short-range spaces such as $\|\cdot\|_a$, Pirogov--Sinai theory gives open sets of interactions whose temperature ray crosses a first-order transition, for example perturbations of the Potts model with many states \cite{ps,kotecky,borgsimbrie}; there latent heats are robust, and Theorem~\ref{thm:tails} is the generic statement. At a single prescribed temperature, uniqueness of the TI Gibbs measure for generic interactions is the classical theorem of Gallavotti and Miracle-Sol\'e with Mazur's theorem \cite{gms,mazur}; Theorem~\ref{thm:tails} holds at all temperatures at once.
+
+The finite-range tables are a meagre subset of $\cB$, so Theorem~\ref{thm:tails} says nothing directly about them. The next corollary measures the distance.
+
+\begin{corollary}[Generic tails]\label{cor:tails}
+Let $K$ be trivial and $\Lambda$ a stencil. For every $\Psi\in\cB$ outside a Haar-null set, $\Psi+\varphi$ has the property of Theorem~\ref{thm:tails} for Lebesgue-almost every table $\varphi\in\cT_\Lambda$.
+\end{corollary}
+
+\begin{proof}
+Let $E'$ be the Haar-null Borel set of Theorem~\ref{thm:tails}, with a probe $\nu$: a Borel probability with $\nu(E'-x)=0$ for every $x\in\cB$ \cite{christensen}. Let $F$ be the set of $\Psi$ for which $\{\varphi\in\cT_\Lambda:\|\varphi\|\le R,\ \Psi+\varphi\in E'\}$ has positive Lebesgue measure for some integer $R$; it is Borel. For every $x\in\cB$, by Fubini,
+$\int\mathrm{Leb}\{\varphi:\|\varphi\|\le R,\ x+y+\varphi\in E'\}\,\nu(\mathrm dy)=\int_{\|\varphi\|\le R}\nu(E'-x-\varphi)\,\mathrm d\varphi=0$, so $\nu(F-x)=0$.
+\end{proof}
+
+So for strictly finite-range tables the only obstruction to the full conclusion of Theorem~\ref{thm:tails} is that the zero tail $\Psi=0$ might be exceptional. Section~\ref{sec:hidden} shows that on some stencils it is.

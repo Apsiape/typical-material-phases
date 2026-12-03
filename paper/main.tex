@@ -1,0 +1,69 @@
+\pdfoutput=1
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{microtype,array,booktabs,enumitem,xcolor}
+\usepackage{tikz}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{question}{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\ES}{\mathrm{ES}}
+\newcommand{\be}{\mathbf e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\diam}{\operatorname{diam}}
+\numberwithin{equation}{section}
+\setlist{nosep,leftmargin=1.7em}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*\l@section[2]{\addvspace{.15em}\@dottedtocline{1}{0pt}{2.4em}{\bfseries #1}{\bfseries #2}}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\hypersetup{pdftitle={What the phases of a typical material can hide},pdfauthor={Seth Douglas and Nidhal Mghirbi}}
+\title{\vspace{-1cm}\LARGE What the phases of a typical material can hide\\[0.3em]\small For a typical finite-range interaction, every phase coexistence that heat or the interaction's own observables can detect carries a latent heat, at a temperature computable from the interaction; spatially varying materials are not protected}
+\author{Seth Douglas \and Nidhal Mghirbi}
+\date{\small Version 1.0.0, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{abstract-text}
+\end{abstract}
+\begin{center}
+\resizebox{\textwidth}{!}{\small The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 Astra assisted with this work; the authors take responsibility for every claim (see ``How this work was done'').}
+\end{center}
+{\small\tableofcontents}
+\bigskip
+\input{introduction}
+\input{setting}
+\input{clapeyron}
+\input{stencil}
+\input{tails}
+\input{hidden}
+\input{positioned}
+\input{discussion}
+\input{references}
+\end{document}
