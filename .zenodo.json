@@ -1,8 +1,8 @@
 {
-  "title": "What the phases of a typical material can hide: for a typical finite-range interaction, every phase coexistence that heat or the interaction's own observables can detect carries a latent heat, at a temperature computable from the interaction; spatially varying materials are not protected",
+  "title": "What the phases of a typical material can hide: for almost every interaction on a fixed finite stencil, every coexistence of translation-invariant phases that the stencil's observables can see carries a latent heat, at a temperature computable from the interaction; spatially varying materials can coexist on far more complicated sets of temperatures",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publication_date": "2026-12-03",
   "creators": [
     {
@@ -14,7 +14,7 @@
       "orcid": "0009-0005-6534-1118"
     }
   ],
-  "description": "Can a typical material have an uncomputable phase diagram? Known undecidable phase behaviour in lattice models comes from engineered interactions, and where our examples make the phase undecidable, heat cannot see it: the coexisting phases have equal energy. We show why, and that this is rare where the interaction's own observables see the phase. For every translation-invariant interaction, a coexistence temperature of invariant Gibbs measures that is not computable from the interaction carries no latent heat, and latent heats are countable. Coexistence without latent heat that one coupling can see occurs only on a null set of values of that coupling, of Hausdorff dimension at most 1/2: the turning points of the Clausius–Clapeyron equation. Fix a stencil, a finite window of sites, and vary every entry of the energy table. For almost every table, at every temperature, invariant Gibbs measures with equal energy agree on every observable of the stencil, and one algorithm computes from the table the curve of these observables against temperature and, for each size, a finite list of temperatures containing every jump larger than that size; each latent heat is computable from the table by an algorithm that depends on it. For attractive binary tables this decides all Gibbs measures. What can remain is coexistence that no observable of the stencil sees. It occurs on open sets of tables of a stencil that does not generate the lattice, by breaking a symmetry that every such table has. Spatially varying materials escape: their coexistence sets in a temperature band are exactly the effective F_σ sets, one material coexists exactly at the Martin-Löf random temperatures, and one stationary disorder law of full support makes the phase question at rational temperatures almost surely undecidable even with a halting oracle, while Baire-typical materials have one Gibbs measure at every temperature.",
+  "description": "Can a typical material have an uncomputable phase diagram? Known undecidable phase behaviour in lattice models comes from engineered interactions, and where our examples make the phase undecidable, heat cannot see it: the coexisting phases have equal energy. We show why, and that this is rare where the interaction's own observables see the phase. For every translation-invariant interaction, a coexistence temperature of invariant Gibbs measures not computable from the interaction carries no latent heat, and latent heats are countable. Coexistence without latent heat that one coupling can see occurs only on a null set of values of that coupling, of Hausdorff dimension at most 1/2: horizontal tangents of Clausius–Clapeyron curves. Fix a stencil, a finite window of sites, and vary every entry of the energy table. For almost every table, at every temperature, invariant Gibbs measures with equal energy agree on every observable of the stencil, and one algorithm computes from the table the curve of these observables against temperature and, for each size, a finite list of temperatures containing every larger jump; each latent heat is computable from the table by an algorithm that depends on it. For almost every attractive binary table, uniqueness among all Gibbs measures fails exactly at latent heats. What can remain is coexistence that no observable of the stencil sees, on open sets of tables of a stencil that does not generate the lattice, by breaking a symmetry every such table has. Spatially varying materials escape: their coexistence sets in a temperature band are exactly the effective F_σ sets, one material coexists exactly at the Martin-Löf random temperatures, and one stationary disorder law of full support makes the phase question at rational temperatures almost surely undecidable even with a halting oracle, while Baire-typical materials have one Gibbs measure at every temperature.",
   "keywords": [
     "phase transitions",
     "Gibbs measures",
@@ -31,10 +31,15 @@
   "access_right": "open",
   "license": "cc-by-4.0",
   "language": "eng",
-  "notes": "Preprint. Version 1.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.",
+  "notes": "Preprint. Version 1.0.1 corrects and clarifies version 1.0.0; the statements and the numbering of the results are unchanged. Text: CC BY 4.0. Programs: MIT or Apache-2.0.\nPrevious version: 1.0.0 (10.5281/zenodo.24781639).",
   "related_identifiers": [
     {
-      "identifier": "https://github.com/Apsiape/typical-material-phases/tree/v1.0.0",
+      "identifier": "10.5281/zenodo.24781639",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/Apsiape/typical-material-phases/tree/v1.0.1",
       "relation": "isSupplementTo",
       "scheme": "url"
     },

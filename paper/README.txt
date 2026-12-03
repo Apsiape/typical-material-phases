@@ -1,10 +1,10 @@
 What the phases of a typical material can hide
-For a typical finite-range interaction, every phase coexistence that heat or
-the interaction's own observables can detect carries a latent heat, at a
-temperature computable from the interaction; spatially varying materials are
-not protected
+For almost every interaction on a fixed finite stencil, every coexistence of
+translation-invariant phases that the stencil's observables can see carries a
+latent heat, at a temperature computable from the interaction; spatially
+varying materials can coexist on far more complicated sets of temperatures
 Seth Douglas and Nidhal Mghirbi
-Version 1.0.0, December 2026
+Version 1.0.1, December 2026
 
 Build from this directory with an existing pdfLaTeX installation:
 python build.py
