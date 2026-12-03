@@ -3,6 +3,7 @@ message: |-
   Preprint. Version 1.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.
 title: "What the phases of a typical material can hide: for a typical finite-range interaction, every phase coexistence that heat or the interaction's own observables can detect carries a latent heat, at a temperature computable from the interaction; spatially varying materials are not protected"
 version: 1.0.0
+doi: "10.5281/zenodo.24781638"
 date-released: '2026-12-03'
 license: CC-BY-4.0
 authors:
