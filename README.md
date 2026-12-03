@@ -2,7 +2,7 @@
 
 ## For almost every interaction on a fixed finite stencil, every coexistence of translation-invariant phases that the stencil's observables can see carries a latent heat, at a temperature computable from the interaction; spatially varying materials can coexist on far more complicated sets of temperatures
 
-Seth Douglas and Nidhal Mghirbi. Preprint, version 1.0.1, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24781638) (all versions); version 1.0.0: [10.5281/zenodo.24781639](https://doi.org/10.5281/zenodo.24781639).
+Seth Douglas and Nidhal Mghirbi. Preprint, version 1.0.1, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24781638) (all versions); version 1.0.1: [10.5281/zenodo.24793197](https://doi.org/10.5281/zenodo.24793197); version 1.0.0: [10.5281/zenodo.24781639](https://doi.org/10.5281/zenodo.24781639).
 
 ## Abstract
 
@@ -56,6 +56,6 @@ The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 A
 
 ## Citation and license
 
-Douglas, Seth, and Nidhal Mghirbi (2026). *What the phases of a typical material can hide: for almost every interaction on a fixed finite stencil, every coexistence of translation-invariant phases that the stencil's observables can see carries a latent heat, at a temperature computable from the interaction; spatially varying materials can coexist on far more complicated sets of temperatures*. Version 1.0.1. Zenodo. [Citation metadata](CITATION.cff)
+Douglas, Seth, and Nidhal Mghirbi (2026). *What the phases of a typical material can hide: for almost every interaction on a fixed finite stencil, every coexistence of translation-invariant phases that the stencil's observables can see carries a latent heat, at a temperature computable from the interaction; spatially varying materials can coexist on far more complicated sets of temperatures*. Version 1.0.1. Zenodo. https://doi.org/10.5281/zenodo.24793197. [Citation metadata](CITATION.cff)
 
 Paper and documentation are licensed under CC BY 4.0; the build script under MIT or Apache-2.0, at your option. [Licensing details](RIGHTS.md)
